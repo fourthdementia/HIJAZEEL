@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Valentine 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e31b6d;
+            --secondary-color: #ff99ac;
+            --accent-color: #fff0f3;
+            --text-color: #fff;
+            --bg-gradient: linear-gradient(135deg, #2e001f 0%, #680026 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            perspective: 1000px;
+        }
+
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 90%;
+            width: 600px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container.active {
+            display: flex;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Parisienne', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-shadow: 0 0 15px rgba(227, 27, 109, 0.8);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin: 10px;
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.6);
+        }
+
+        #noBtn {
+            background: #4a4a4a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            border-radius: 2px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:nth-child(even) { transform: rotate(3deg); }
+        .photo-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 2px; }
+
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 25px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            min-height: 200px;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <div class="container active" id="screen-intro">
+        <h1>Hi Jazeel... ✨</h1>
+        <p>I have something special to show you.</p>
+        <button class="btn" onclick="nextScreen('screen-gallery')">Start Journey ❤️</button>
+    </div>
+
+    <div class="container" id="screen-gallery">
+        <h1>Our Memories 📸</h1>
+        <div class="gallery-grid">
+            <div class="photo-card"><img src="Photos/memory1.jpg" alt="Memory 1"></div>
+            <div class="photo-card"><img src="Photos\memory2.jpg" alt="Memory 2"></div>
+            <div class="photo-card"><img src="Photos/memory3.jpg" alt="Memory 3"></div>
+            <div class="photo-card"><img src="Photos/memory4.jpg" alt="Memory 4"></div>
+        </div>
+        <button class="btn" onclick="nextScreen('screen-letter')">Next -></button>
+    </div>
+
+    <div class="container" id="screen-letter">
+        <h1>For You... 💌</h1>
+        <div class="letter-content">
+            <span id="typewriter-text"></span>
+        </div>
+        <button class="btn" id="letter-next-btn" style="opacity: 0; pointer-events: none;" onclick="nextScreen('screen-proposal')">One Last Thing...</button>
+    </div>
+
+    <div class="container" id="screen-proposal">
+        <h1>Will You Be My Valentine? 🌹</h1>
+        <p>You are my sunshine, my joy, and my everything.</p>
+        <div class="proposal-btns" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <button class="btn" id="yesBtn" onclick="acceptProposal()">YES! 😍</button>
+            <button class="btn" id="noBtn" onclick="handleNoClick()">No 😢</button>
+        </div>
+    </div>
+
+    <div class="container" id="screen-celebration">
+        <h1>I Knew It! 💖</h1>
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Celebration" style="width: 100%; border-radius: 10px;">
+        <p>I love you so much! 🥰</p>
+    </div>
+
+    <div class="container" id="screen-sad">
+        <h1>My Heart... 💔</h1>
+        <img src="https://media.giphy.com/media/7SF5scGB2AFrO/giphy.gif" alt="Sad" style="width: 100%; border-radius: 10px;">
+        <p>I'll just be here... waiting... 🥺</p>
+        <button class="btn" onclick="nextScreen('screen-proposal')">Actually, Yes! ❤️</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mp3">
+    </audio>
+    <div class="music-control" onclick="toggleMusic()">🎵</div>
+
+    <script>
+        const YOUR_EMAIL = "runeofailanza4@gmail.com";
+        const loveLetterText = "Hi Jazeel,\n\nFrom the moment I met you, my world has been brighter. Your smile is my favorite sight, and your laughter is my favorite sound.\n\nI cherish every moment we share, and I want to create a million more memories with you.\n\nSo, I have a very important question...";
+
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.width = Math.random() * 10 + 5 + 'px';
+                p.style.height = p.style.width;
+                p.style.animationDuration = Math.random() * 10 + 10 + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // Navigation
+        function nextScreen(targetId) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(targetId).classList.add('active');
+            if (targetId === 'screen-letter') startTypewriter();
+        }
+
+        // Music
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) { music.pause(); isPlaying = false; }
+            else { music.play(); isPlaying = true; }
+        }
+
+        // Typewriter
+        let charIndex = 0;
+        function startTypewriter() {
+            const elem = document.getElementById('typewriter-text');
+            if (charIndex < loveLetterText.length) {
+                const char = loveLetterText.charAt(charIndex);
+                elem.innerHTML += char === '\n' ? '<br>' : char;
+                charIndex++;
+                setTimeout(startTypewriter, 50);
+            } else {
+                const btn = document.getElementById('letter-next-btn');
+                btn.style.opacity = '1'; btn.style.pointerEvents = 'auto';
+            }
+        }
+
+        // THE CLICKABLE NO BUTTON LOGIC
+        let noClickCount = 0;
+        function handleNoClick() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const phrases = [
+                "Are you sure?", "Really sure?", "Think again!", 
+                "Don't do this 💔", "I'll be sad...", "Very very sad...",
+                "Okay, fine. One last chance."
+            ];
+
+            if (noClickCount < phrases.length) {
+                // Change "No" text
+                noBtn.innerText = phrases[noClickCount];
+                
+                // Make "Yes" grow
+                const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize + 10) + 'px';
+                yesBtn.style.padding = (currentSize + 5) + 'px ' + (currentSize * 2) + 'px';
+                
+                noClickCount++;
+            } else {
+                // Finally go to the sad screen
+                nextScreen('screen-sad');
+            }
+        }
+
+        function acceptProposal() {
+            nextScreen('screen-celebration');
+            triggerConfetti();
+            sendNotification();
+        }
+
+        function sendNotification() {
+            fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    subject: "SHE SAID YES! 💖",
+                    message: "She clicked YES on your website!",
+                    timestamp: new Date().toLocaleString()
+                })
+            }).catch(e => console.log("Email error"));
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+                confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], { duration: Math.random() * 2000 + 3000, fill: 'forwards' });
+            }
+        }
+    </script>
+</body>
+</html>
